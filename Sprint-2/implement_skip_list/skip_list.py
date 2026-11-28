@@ -130,34 +130,51 @@ class SkipList:
                 self.heads.append(dummy)
             p = p.above
 
-    """
-    Delete(key)
-    Search for all positions p_0, ..., p_i where key exists
-    if none are found
-        return
-    Delete all positions p_0, ..., p_i
-    Remove all empty layers of skip list
-    """
     def delete(self, key):
-        pass
+        # start deletion at (rightmost column of the) bottom level
+        p = self.search(key)
+        while (key==p.key):
+            q = p.prev
+            while (p is not None):
+                if (p.next is not None):
+                    p.next.prev = p.prev
+                if (p.prev is not None):
+                    p.prev.next = p.next
+                p = p.above
+            p = q
+        # remove empty levels
+        for i in range(len(self.heads)-1, 0, -1):
+            if (self.heads[i].next is None):
+                self.heads.pop(i)
 
 
 if __name__ == "__main__":
     print(SkipList())
     print(SkipList().to_list())
-    '''
     sl = SkipList()
     sl.insert(30)  # insert into empty list
     sl.insert(70)  # insert at tail
     sl.insert(50)  # insert at middle
     sl.insert(10)  # insert at head
-    #sl.insert(30)  # insert duplicate
+    sl.insert(30)  # insert duplicate
     sl.insert(40)
-    sl.insert(20)
-    sl.insert(60)
+    #sl.insert(20)
+    #sl.insert(60)
     print(sl.to_list())
     print(sl)
+    sl.delete(50)  # delete at middle
+    sl.delete(30)  # delete duplicate
+    sl.delete(10)  # delete at head
+    sl.delete(70)  # delete at tail
+    sl.delete(40)  # delete last node
+    print(sl.to_list())
+    print(sl)
+    '''
     for i in range(5, 80, 5):
         p = sl.search(i)
         print("search", "key="+str(i), "found", "p="+str(p.key))
     '''
+    sl = SkipList()
+    sl.insert("a")
+    print(sl.to_list())
+    print(sl)
