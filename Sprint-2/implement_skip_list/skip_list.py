@@ -17,49 +17,6 @@ class SkipList:
         dummy = Node()
         dummy.key = -math.inf
         self.heads = [dummy]  # array of <__main__.Node object>
-        '''
-        p = None
-        dummy = Node()
-        dummy.key = -math.inf
-        dummy.below = self.heads[0]
-        self.heads[0].above = dummy
-        self.heads.append(dummy)
-        q = None
-        dummy = Node()
-        dummy.key = -math.inf
-        dummy.below = self.heads[1]
-        self.heads[1].above = dummy
-        self.heads.append(dummy)
-        r = None
-        for i in range(70, 0, -10):
-            node = Node()
-            node.key = i
-            node.next = p
-            if (p is not None):
-                p.prev = node
-            p = node
-            if (p.key==10 or p.key==30 or p.key==50 or p.key==70):
-                node = Node()
-                node.key = i
-                node.next = q
-                node.below = p
-                p.above = node
-                if (q is not None):
-                    q.prev = node
-                q = node
-            if (p.key==30 or p.key==50):
-                node = Node()
-                node.key = i
-                node.next = r
-                node.below = q
-                q.above = node
-                if (r is not None):
-                    r.prev = node
-                r = node
-        self.heads[0].next = p
-        self.heads[1].next = q
-        self.heads[2].next = r
-        '''
 
     def __str__(self):
         levels = []
@@ -89,15 +46,11 @@ class SkipList:
         level = len(self.heads)-1
         p = self.heads[level]
         while ((p.below is not None) or ((p.next is not None) and (key>=p.next.key))):  # while (not reaching bottom level) or (can still move right)
-            #print(p.key, end=" ")
             if ((p.next is not None) and (key>=p.next.key)):  # if (next key is not INFINITY) and (k >= next key)
                 p = p.next                                    # then go next one right
-                #print(">", end=" ")
             else:                                             # else go down one level
                 if (p.below is not None):
                     p = p.below
-                    #print("v", end=" ")
-        #print()
         return p
 
     def insert(self, key):
@@ -151,30 +104,3 @@ class SkipList:
 if __name__ == "__main__":
     print(SkipList())
     print(SkipList().to_list())
-    sl = SkipList()
-    sl.insert(30)  # insert into empty list
-    sl.insert(70)  # insert at tail
-    sl.insert(50)  # insert at middle
-    sl.insert(10)  # insert at head
-    sl.insert(30)  # insert duplicate
-    sl.insert(40)
-    #sl.insert(20)
-    #sl.insert(60)
-    print(sl.to_list())
-    print(sl)
-    sl.delete(50)  # delete at middle
-    sl.delete(30)  # delete duplicate
-    sl.delete(10)  # delete at head
-    sl.delete(70)  # delete at tail
-    sl.delete(40)  # delete last node
-    print(sl.to_list())
-    print(sl)
-    '''
-    for i in range(5, 80, 5):
-        p = sl.search(i)
-        print("search", "key="+str(i), "found", "p="+str(p.key))
-    '''
-    sl = SkipList()
-    sl.insert("a")
-    print(sl.to_list())
-    print(sl)
