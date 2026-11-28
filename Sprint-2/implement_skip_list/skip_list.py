@@ -100,56 +100,35 @@ class SkipList:
         #print()
         return p
 
-    """
-    Insert(key)
-        p = Search(key)
-        q = null
-        i = 1
-        repeat
-            i = i + 1                   //Height of tower for new element
-            if i >= h
-                h = h + 1
-                createNewLevel()        //Creates new linked list level
-            while (p.above == null)
-                p = p.prev              //Scan backwards until you can go up
-            p = p.above
-            q = insertAfter(key, p)     //Insert our key after position p
-        until CoinFlip() == 'Tails'
-        n = n + 1
-        return q
-    """
     def insert(self, key):
+        # start insertion at bottom level
         p = self.search(key)
         q = None
-        i = 0
         coinflip = True
         while coinflip:
-            i = i+1
-            if (i>=len(self.heads)):
-                dummy = Node()
-                self.heads.append(dummy)
-                dummy.below = self.heads[i-1]
-                self.heads[i-1].above = dummy
-                if (self.heads[i-1].next is not None):
-                    node = Node()
-                    node.key = self.heads[i-1].key
-                    node.left
-            #while (p.above is None):
-            #    p = p.prev
-            #p = p.above
+            # insert new node after p
             node = Node()
             node.key = key
+            node.next = p.next
             node.prev = p
-            if (p is not None):
-                node.next = p.next
+            p.next = node
             if (node.next is not None):
                 node.next.prev = node
-            if (node.prev is not None):
-                node.prev.next = node
-            else:
-                self.heads[i] = node
+            node.below = q
+            if (q is not None):
+                q.above = node
             q = node
-            coinflip = False #bool(random.randint(0, 1))
+            # scan backwards until can move up or reaching dummy head
+            while (p.above is None) and (p.prev is not None):
+                p = p.prev
+            coinflip = not bool(random.randint(0, 1))
+            if (coinflip and (p.above is None)):  # if insertion will be above top level
+                dummy = Node()                    # then create new level
+                dummy.key = -math.inf
+                dummy.below = p
+                p.above = dummy
+                self.heads.append(dummy)
+            p = p.above
 
     """
     Delete(key)
@@ -167,17 +146,18 @@ if __name__ == "__main__":
     print(SkipList())
     print(SkipList().to_list())
     '''
-    print()
     sl = SkipList()
+    sl.insert(30)  # insert into empty list
+    sl.insert(70)  # insert at tail
+    sl.insert(50)  # insert at middle
+    sl.insert(10)  # insert at head
+    #sl.insert(30)  # insert duplicate
+    sl.insert(40)
+    sl.insert(20)
+    sl.insert(60)
     print(sl.to_list())
     print(sl)
     for i in range(5, 80, 5):
         p = sl.search(i)
         print("search", "key="+str(i), "found", "p="+str(p.key))
     '''
-    #print()
-    #sl = SkipList()
-    #sl.insert(30)  # insert into empty list
-    #sl.insert(70)  # insert at tail
-    #sl.insert(50)  # insert at middle
-    #sl.insert(10)  # insert at head
